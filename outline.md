@@ -6,11 +6,25 @@ The Dynamic Real-time infrastructure planner (DRIP) allows application developer
 
 ![DRIP Architecture](https://raw.githubusercontent.com/skoulouzis/DRIP/DRIP_0.1/doc/images/DRIP_arch.png?token=AJO24ev7ycukgaJOGvIr2mP99W9rhm-5ks5Y271lwA%3D%3D)
 
-DRIP has a number of key components:
 
-1. The infrastructure planner (planning agent) produces abstract infrastructure topologies based on application workflows specified in YAML in compliance with the TOSCA specification.
-2. The infrastructure provisioner (provisioning agent) takes the infrastructure plans produced by the planner as input, and requests the necessary resources from the available infrastructure services. It currently supports ExoGENI and EC2. 
-3. The deployment agent installs virtualzed clusters like swarm and kubernetes 
+DRIP is a modular design made by the following components: 
 
+* **DRIP Manager**: offers a REST API and generates messages to the appropriate components
+* **Message Broker**:  Mediates communication amongst components, minimizing the mutual awareness implementing decoupling
+* **Planner**: generates plans based on QoS available in TOSCA descriptions
+* **Provision agent**: provisions resources described by planner 
+* **Deployment agent**: deploys overlay docker clusters, and components on provisioned resources;
+* **Control agent**: control interface for virtual infrastructure
 
- 
+Each of the components can be replicated on several nodes to perform load balancing and cope with increased requests.
+
+# Technologies
+**Message Broker**: Used for integrating applications and help build asynchronous, loosely coupled applications. We use RabbitMQ : 
+* Implements the Adanced Message Queuing Protocol (AMQP)
+* Good documentation
+* Written in Erlang which is very good at  concurrency
+* Can be clustered so queues and topics can be replicated to other servers
+* Supports many languages 
+* Very easy to use and deploy
+
+**Manager**: Interfaces with data stores using Spring.
