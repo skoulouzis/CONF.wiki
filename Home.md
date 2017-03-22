@@ -8,3 +8,4 @@ Welcome to the DRIP wiki!
  - [Components](components)
  - [Technologies](technologies)
  - [Rest API](rest-API)
+ - [Component Development](component-development)
