@@ -4,7 +4,7 @@ The DRIP manager makes use of RabbitMQ to send and receive messages form other D
 
 All DRIP components are developed using the RPC messaging pattern. This [tutorial](https://www.rabbitmq.com/tutorials/tutorial-six-python.html) shows how to develop message consumers based on the RPC messaging pattern. 
 
-Bellow there is a tutorial describing how to implement a DRIP components and what are the conventions. The source for the JAVA example described bellow can be found [here](https://github.com/skoulouzis/DRIP/tree/master/drip-component_example) 
+Bellow there is a tutorial describing how to implement a DRIP components and what are the conventions. The source for the JAVA example described bellow can be found [here](https://github.com/skoulouzis/DRIP/tree/master/drip-component_example). Before moving any further it is important to read the following section describing the message specification used by all components.
 
 # Message 
 All the components exchange messages using a `Message` specification. It is an open specification designed to curry invocation arguments and responses to and from the manager and components. It's implemented as a JSON document and contains the following fields: 
