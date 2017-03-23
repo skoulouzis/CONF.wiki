@@ -14,13 +14,18 @@ The main classes for a Java based DRIP component are:
 
 ## RPCServer
 
-This class contains the `main` method. It can be started in three ways: 
-1. If the `RPCServer` is started without any arguments it will load a default properties file caled `provisioner.properties` and is located in `src/main/resources`. 
-2. If the `RPCServer` is started with a file path argument, it will load that file as its properties file and read the properties it needs from there. 
-3. If the `RPCServer` is started with `test` and a path as an argument it will **not** connect to the RabbitMQ server, instead it will consume the JSON file specified by the path. This is meant for testing the component in the absence of the RabbitMQ server and DRIP manager 
+This class contains the `main` method. It can be started in three modes: 
+1. **Default:** If the `RPCServer` is started without any arguments it will load a default properties file called `provisioner.properties` and is located in `src/main/resources`. 
+2. **Custom:** If the `RPCServer` is started with a file path argument, it will load that file as its properties file and read the properties it needs from there. 
+3. **Test:** If the `RPCServer` is started with `test` and a path as an argument it will **not** connect to the RabbitMQ server, instead it will consume the JSON file specified by the path. This is meant for testing the component in the absence of the RabbitMQ server and DRIP manager
 
 The properties file must contain the following properties: 
 * `rabbitmq.host=<IP>` : this property tells the `RPCServer` where is the RabbitMQ server 
 
-
+In the Test mode the `RPCServer` runs the following code: 
+```JAVA 
+Consumer c = new Consumer();
+byte[] encoded = Files.readAllBytes(Paths.get(args[1]));
+String response = c.invokeComponent(new String(encoded, "UTF-8"));
+```
 
