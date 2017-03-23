@@ -121,7 +121,7 @@ String response = c.invokeComponent(new String(encoded, "UTF-8"));
 
 In all modes except Test the `RPCServer` will attempt to attempt to connect with the RabbitMQ server with the following code: 
 ```JAVA 
-       ConnectionFactory factory = new ConnectionFactory();
+ConnectionFactory factory = new ConnectionFactory();
 factory.setHost(HOST);
 factory.setPassword("guest");
 factory.setUsername("guest");
@@ -147,3 +147,32 @@ try (Connection connection = factory.newConnection()) {
     Logger.getLogger(RPCServer.class.getName()).log(Level.SEVERE, null, ex);
 }
 ```
+
+## Consumer
+This class extends the DefaultConsumer which is provided by the RabbitMQ java client. This class implements a  `handleDelivery` callback method which is where the message comes in from the manager and where the response goes out. This method is responsible for creating the reply properties which tells us where to reply and which id to use. The code looks like this: 
+```JAVA 
+@Override
+public void handleDelivery(String consumerTag, Envelope envelope, AMQP.BasicProperties properties, byte[] body) throws IOException {
+    //Create the reply properties which tells us where to reply, and which id to use.
+    //No need to change anything here 
+    AMQP.BasicProperties replyProps = new AMQP.BasicProperties.Builder()
+            .correlationId(properties.getCorrelationId())
+            .build();
+
+    String response = "";
+    try {
+        //The queue only moves bytes so we need to convert them to stting 
+        String message = new String(body, "UTF-8");
+        response = invokeComponent(message);
+    } catch (JSONException | IOException ex) {
+        response = ex.getMessage();
+        Logger.getLogger(Consumer.class.getName()).log(Level.SEVERE, null, ex);
+    } finally {
+        //We send the response back. No need to change anything here 
+        channel.basicPublish("", properties.getReplyTo(), replyProps, response.getBytes("UTF-8"));
+        channel.basicAck(envelope.getDeliveryTag(), false);
+    }
+}
+```
+
+There is no need to modify the `handleDelivery` method as long the invocation of the component is implemented in the `invokeComponent` method.
