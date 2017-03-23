@@ -200,3 +200,6 @@ public String invokeComponent(String message) throws JSONException, IOException 
     return response;
 }
 ```
+## Component
+
+This class should contain the application logic. It should not be concerned with send and receiving messages. This functionality should be implemented by the `RPCServer` and the consumer. 
