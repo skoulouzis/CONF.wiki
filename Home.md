@@ -5,7 +5,6 @@ Welcome to the DRIP wiki!
 # Developers
 [Outline](outline)
  - [Architecture](architecture)
- - [Components](components)
  - [Technologies](technologies)
  - [Rest API](rest-API)
  - [Component Development](component-development)
