@@ -1,6 +1,6 @@
 # Architecture and key components
 
-![DRIP Architecture](https://raw.githubusercontent.com/skoulouzis/DRIP/DRIP_0.1/doc/images/DRIP_arch.png?token=AJO24ev7ycukgaJOGvIr2mP99W9rhm-5ks5Y271lwA%3D%3D)
+[DRIP Architecture](https://raw.githubusercontent.com/skoulouzis/DRIP/DRIP_0.1/doc/images/DRIP_arch.png?token=AJO24ev7ycukgaJOGvIr2mP99W9rhm-5ks5Y271lwA%3D%3D)
 
 
 DRIP is a modular design made by the following components: 
