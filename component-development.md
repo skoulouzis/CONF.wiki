@@ -89,7 +89,27 @@ The properties file must contain the following properties:
 * `rabbitmq.host=<IP>` : this property tells the `RPCServer` where is the RabbitMQ server 
 
 ### Default mode
-In the Default mode the `RPCServer`will load the `provisioner.properties` 
+In the Default mode the `RPCServer` will load the `provisioner.properties` located in the classpath and attempt to connect with the RabbitMQ server. The code looks like this:
+```JAVA 
+String resourceName = "provisioner.properties";
+ClassLoader loader = Thread.currentThread().getContextClassLoader();
+try (InputStream resourceStream = loader.getResourceAsStream(resourceName)) {
+    prop.load(resourceStream);
+} catch (IOException ex) {
+    Logger.getLogger(RPCServer.class.getName()).log(Level.SEVERE, null, ex);
+}
+
+```
+
+### Custom mode
+In Custom mode the `RPCServer` will load the properties file specified in the 1st argument: 
+```JAVA 
+try {
+    prop.load(new FileInputStream(args[0]));
+} catch (IOException ex) {
+    Logger.getLogger(RPCServer.class.getName()).log(Level.SEVERE, null, ex);
+}
+```  
 
 ### Test mode
 In the Test mode the `RPCServer` instantiates the consumer, reads the in JSON file and calls the `invokeComponent` method of the `Consumer`. The code looks like this:
