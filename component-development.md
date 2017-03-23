@@ -61,8 +61,14 @@ This specification assumes that the producer and consumer know how the type and 
   ]
 }
 ```
- 
-
+ Note that even when adding a JSON document in a `value` field, it has to be tread as a string. That is all double quotes must be escaped. So as shown above the following JSON document: 
+```JSON
+  {"2d13d708e3a9441ab8336ce874e08dd1":"Small","8fcc1788d9ee462c826572c79fdb2a6a":"Small","5e0add703c8a43938a39301f572e46c0":"Small"}
+```
+if added in a value field should look like this: 
+```JSON
+"value": "{\"2d13d708e3a9441ab8336ce874e08dd1\":\"Small\",\"8fcc1788d9ee462c826572c79fdb2a6a\":\"Small\",\"5e0add703c8a43938a39301f572e46c0\":\"Small\"}"
+```
 
 # Java Example
 The main classes for a Java based DRIP component are: 
