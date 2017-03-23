@@ -22,6 +22,9 @@ This class contains the `main` method. It can be started in three modes:
 The properties file must contain the following properties: 
 * `rabbitmq.host=<IP>` : this property tells the `RPCServer` where is the RabbitMQ server 
 
+### Default mode
+In the Default mode the `RPCServer`will load the `provisioner.properties` 
+
 ### Test mode
 In the Test mode the `RPCServer` instantiates the consumer, reads the in JSON file and calls the `invokeComponent` method of the `Consumer`. The code looks like this:
 
