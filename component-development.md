@@ -79,8 +79,7 @@ The main classes for a Java based DRIP component are:
 * Component: This is class implements the component's logic. It consumes the messages and generates a response. 
 
 ## RPCServer
-
-This class contains the `main` method. It can be started in three modes: 
+This class contains the `main` method. In general there is no need to modify this class. It may be used as is to connect to the RabbitMQ server. However it can be started in three modes: 
 1. **Default:** If the `RPCServer` is started without any arguments it will load a default properties file called `provisioner.properties` and is located in `src/main/resources`. 
 2. **Custom:** If the `RPCServer` is started with a file path argument, it will load that file as its properties file and read the properties it needs from there. 
 3. **Test:** If the `RPCServer` is started with `test` and a path as an argument it will **not** connect to the RabbitMQ server, instead it will consume the JSON file specified by the path. This is meant for testing the component in the absence of the RabbitMQ server and DRIP manager
@@ -89,7 +88,7 @@ The properties file must contain the following properties:
 * `rabbitmq.host=<IP>` : this property tells the `RPCServer` where is the RabbitMQ server 
 
 ### Default mode
-In the Default mode the `RPCServer` will load the `provisioner.properties` located in the classpath and attempt to connect with the RabbitMQ server. The code looks like this:
+In the Default mode the `RPCServer` will load the `provisioner.properties` located in the classpath. The code looks like this:
 ```JAVA 
 String resourceName = "provisioner.properties";
 ClassLoader loader = Thread.currentThread().getContextClassLoader();
@@ -120,3 +119,31 @@ byte[] encoded = Files.readAllBytes(Paths.get(args[1]));
 String response = c.invokeComponent(new String(encoded, "UTF-8"));
 ```
 
+In all modes except Test the `RPCServer` will attempt to attempt to connect with the RabbitMQ server with the following code: 
+```JAVA 
+       ConnectionFactory factory = new ConnectionFactory();
+factory.setHost(HOST);
+factory.setPassword("guest");
+factory.setUsername("guest");
+factory.setPort(AMQP.PROTOCOL.PORT);
+try (Connection connection = factory.newConnection()) {
+    Channel channel = connection.createChannel();
+    //We define the queue name 
+    channel.queueDeclare(RPC_QUEUE_NAME, false, false, false, null);
+    //Set our own customized consummer 
+    Consumer c = new Consumer(channel);
+    //Start listening for messages 
+    channel.basicConsume(RPC_QUEUE_NAME, false, c);
+
+    //Block so we don't close the channel
+    while (true) {
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException _ignore) {
+        }
+    }
+
+} catch (IOException | TimeoutException ex) {
+    Logger.getLogger(RPCServer.class.getName()).log(Level.SEVERE, null, ex);
+}
+```
