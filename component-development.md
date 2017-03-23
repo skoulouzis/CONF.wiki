@@ -1,19 +1,26 @@
 # Introduction 
 
-The DRIP manager makes use of RabbitMQ to send and receive messages form other DRIP component. To familiarize your self with the consents of message brokers you can check this [tutorial](https://www.rabbitmq.com/getstarted.html). 
+The DRIP manager makes use of RabbitMQ to send and receive messages form other DRIP components. To familiarize your self with the consents of message brokers you can check this [tutorial](https://www.rabbitmq.com/getstarted.html). 
 
-All DRIP components are developed using the RPC messaging pattern. This [tutorial](https://www.rabbitmq.com/tutorials/tutorial-six-python.html) shows how to develop message consumers for the DRIP suite. 
+All DRIP components are developed using the RPC messaging pattern. This [tutorial](https://www.rabbitmq.com/tutorials/tutorial-six-python.html) shows how to develop message consumers based on the RPC messaging pattern. 
 
 # Java Example
 The main classes for a Java based DRIP component are: 
 * RPCServer: This class is the component's entry point and is responsible for receiving and sending message to the DRIP manager via RabbitMQ 
-* Consumer: This class handles the incoming messages and sends the response back to the manager. This class should **always** return a message to the message broker. If the message broker doesn't receive a response it will keep sending the manager's message believing that the message was never received by the consumer. Therefore, this class should implement exception handling which either resolves the exception, or sends an error message back to the manager.
+
+* Consumer: This class handles the incoming messages and sends the response back to the manager. This class should **always** return a message to the message broker. If the message broker doesn't receive a response it will keep sending the manager's message believing that the message was never received by the consumer. Therefore, this class should implement exception handling which either resolves the exception or sends an error message back to the manager.
+
 * Component: This is class implements the component's logic. It consumes the messages and generates a response. 
 
 ## RPCServer
-This class contains the `main` method. If the `RPCServer` is started without any arguments it will load the default properties file `provisioner.properies` located in `src/main/resources`. If the `RPCServer` is started with a path argument, it will load that file and read the properties it needs from there. 
 
-The properies file must contain the following properties: 
-`rabbitmq.host=<IP>` : this property tells the `RPCServer` where is the RabbitMQ server 
+This class contains the `main` method. It can be started in three ways: 
+1. If the `RPCServer` is started without any arguments it will load a default properties file caled `provisioner.properties` and is located in `src/main/resources`. 
+2. If the `RPCServer` is started with a file path argument, it will load that file as its properties file and read the properties it needs from there. 
+3. If the `RPCServer` is started with `test` and a path as an argument it will **not** connect to the RabbitMQ server, instead it will consume the JSON file specified by the path. This is meant for testing the component in the absence of the RabbitMQ server and DRIP manager 
 
-If the `RPCServer` is started with `test` and a path as an argument it will not try to connect to the RabbitMQ server, instead it will consume the JSON file specified by the path. This is meant for testing the component in the absence of the RabbitMQ server and DRIP manager 
+The properties file must contain the following properties: 
+* `rabbitmq.host=<IP>` : this property tells the `RPCServer` where is the RabbitMQ server 
+
+
+
