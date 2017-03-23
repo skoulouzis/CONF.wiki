@@ -176,3 +176,27 @@ public void handleDelivery(String consumerTag, Envelope envelope, AMQP.BasicProp
 ```
 
 There is no need to modify the `handleDelivery` method as long the invocation of the component is implemented in the `invokeComponent` method.
+
+The `invokeComponent` should be modified to extract and modify the invocation parameters contained in the message. This method should also take the output of the component convert it to response parameters and create a response message. An example of a `invokeComponent` looks like this:
+
+```JAVA 
+public String invokeComponent(String message) throws JSONException, IOException {
+    JSONObject messageJson = new JSONObject(message);
+    Date creationDate = getMessageCreationDate(messageJson);
+    Logger.getLogger(Consumer.class.getName()).log(Level.INFO, "Message was created at: {0}", creationDate);
+
+    JSONArray parameters = messageJson.getJSONArray("parameters");
+    int input = getInputInteger(parameters);
+    ....
+    Component component = new Component(input, inputTextFile, inputBinFile, book);
+     String response;
+    try {
+        ExampleResult result = component.run();
+        response = createMessage(result);
+    } catch (Exception ex) {
+        response = ex.getMessage();
+        Logger.getLogger(Consumer.class.getName()).log(Level.SEVERE, null, ex);
+    }
+    return response;
+}
+```
