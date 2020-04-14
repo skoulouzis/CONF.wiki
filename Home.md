@@ -1,4 +1,4 @@
-Welcome to the DRIP wiki! 
+Welcome to the CONF wiki! 
 # Users
 
 # Administrators
