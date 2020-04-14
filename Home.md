@@ -2,7 +2,7 @@ Welcome to the CONF wiki!
 # Users
 
 # Administrators
-
+[Install](install)
 # Developers
 [Outline](outline)
  - [Architecture](architecture)
